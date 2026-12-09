@@ -144,14 +144,14 @@ detection_results <- detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 05:24:07 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 05:24:07 Finished building index
+#> 08:53:09 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 08:53:09 Finished building index
 #> Computing pANN...
 #> Completed.
 
 # View the resulting count matrix
 dim(detection_results$output)
-#> [1] 32738   452
+#> [1] 32738   451
 
 # View the plot 
 detection_results$plot
@@ -186,7 +186,7 @@ detection_results$plot
     #> 
     #> loaded via a namespace (and not attached):
     #>   [1] tidyselect_1.2.1    dplyr_1.2.1         farver_2.1.2       
-    #>   [4] S7_1.0.0            fastmap_1.2.0       RANN_2.6.3         
+    #>   [4] S7_1.0.1            fastmap_1.2.0       RANN_2.6.3         
     #>   [7] digest_0.6.39       dotCall64_1.2       lifecycle_1.0.5    
     #>  [10] cluster_2.1.8.3     SeuratObject_5.4.0  magrittr_2.0.5     
     #>  [13] compiler_4.6.2      rlang_1.3.0         sass_0.5.0         
@@ -196,11 +196,11 @@ detection_results$plot
     #>  [25] abind_1.4-8         KernSmooth_2.23-27  Rtsne_0.17         
     #>  [28] withr_3.0.3         purrr_1.2.2         desc_1.4.3         
     #>  [31] grid_4.6.2          ggpubr_1.0.0        RcppHNSW_0.7.0     
-    #>  [34] fastDummies_1.7.6   e1071_1.7-17        future_1.82.0      
-    #>  [37] progressr_1.1.0     ggplot2_4.0.4       globals_0.20.0     
+    #>  [34] fastDummies_1.7.6   e1071_1.7-17        future_1.83.0      
+    #>  [37] progressr_1.1.0     ggplot2_4.0.5       globals_0.20.0     
     #>  [40] scales_1.4.0        MASS_7.3-66         ggridges_0.5.7     
     #>  [43] cli_3.6.6           rmarkdown_2.32      ragg_1.5.2         
-    #>  [46] generics_0.1.4      Seurat_6.0.0        otel_0.3.0         
+    #>  [46] generics_0.1.4      Seurat_6.0.1        otel_0.3.0         
     #>  [49] ica_1.0-3           future.apply_1.21.0 RSpectra_0.16-2    
     #>  [52] sctransform_0.4.3   httr_1.4.9          reshape2_1.4.5     
     #>  [55] pbapply_1.7-5       cachem_1.1.0        proxy_0.4-29       
@@ -208,7 +208,7 @@ detection_results$plot
     #>  [61] vctrs_0.7.3         carData_3.0-6       jsonlite_2.0.0     
     #>  [64] car_3.1-5           patchwork_1.3.2     rstatix_1.1.0      
     #>  [67] ggrepel_0.9.8       Formula_1.2-6       irlba_2.4.1        
-    #>  [70] scattermore_1.2     listenv_1.1.0       systemfonts_1.3.4  
+    #>  [70] scattermore_1.2     listenv_1.1.0       systemfonts_1.3.5  
     #>  [73] tidyr_1.3.2         jquerylib_0.1.4     pls_2.9-0          
     #>  [76] glue_1.8.1          parallelly_1.50.0   spam_2.11-4        
     #>  [79] pkgdown_2.2.1       codetools_0.2-20    cowplot_1.2.0      
@@ -218,4 +218,4 @@ detection_results$plot
     #>  [91] evaluate_1.0.5      lattice_0.23-1      backports_1.5.1    
     #>  [94] png_0.1-9           broom_1.0.13        bslib_0.12.0       
     #>  [97] class_7.3-24        Rcpp_1.1.2          gridExtra_2.3.1    
-    #> [100] xfun_0.62           fs_2.1.0            pkgconfig_2.0.3
+    #> [100] xfun_0.63           fs_2.1.0            pkgconfig_2.0.3

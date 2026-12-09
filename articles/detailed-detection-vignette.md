@@ -505,8 +505,8 @@ detection_output <- DamageDetective::detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 05:23:52 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 05:23:52 Finished building index
+#> 08:52:58 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 08:52:58 Finished building index
 #> Computing pANN...
 ```
 
@@ -593,13 +593,13 @@ dim(filtered_output)
     #> [1] stats     graphics  grDevices utils     datasets  methods   base     
     #> 
     #> other attached packages:
-    #> [1] patchwork_1.3.2        ggplot2_4.0.4          stringr_1.6.0         
-    #> [4] Seurat_6.0.0           SeuratObject_5.4.0     sp_2.2-4              
+    #> [1] patchwork_1.3.2        ggplot2_4.0.5          stringr_1.6.0         
+    #> [4] Seurat_6.0.1           SeuratObject_5.4.0     sp_2.2-4              
     #> [7] DamageDetective_2.0.15
     #> 
     #> loaded via a namespace (and not attached):
     #>  [1] tidyselect_1.2.1    dplyr_1.2.1         farver_2.1.2       
-    #>  [4] S7_1.0.0            fastmap_1.2.0       RANN_2.6.3         
+    #>  [4] S7_1.0.1            fastmap_1.2.0       RANN_2.6.3         
     #>  [7] digest_0.6.39       dotCall64_1.2       lifecycle_1.0.5    
     #> [10] cluster_2.1.8.3     magrittr_2.0.5      compiler_4.6.2     
     #> [13] rlang_1.3.0         sass_0.5.0          tools_4.6.2        
@@ -609,7 +609,7 @@ dim(filtered_output)
     #> [25] KernSmooth_2.23-27  Rtsne_0.17          withr_3.0.3        
     #> [28] purrr_1.2.2         desc_1.4.3          grid_4.6.2         
     #> [31] ggpubr_1.0.0        RcppHNSW_0.7.0      fastDummies_1.7.6  
-    #> [34] e1071_1.7-17        future_1.82.0       progressr_1.1.0    
+    #> [34] e1071_1.7-17        future_1.83.0       progressr_1.1.0    
     #> [37] globals_0.20.0      scales_1.4.0        MASS_7.3-66        
     #> [40] ggridges_0.5.7      cli_3.6.6           rmarkdown_2.32     
     #> [43] ragg_1.5.2          generics_0.1.4      otel_0.3.0         
@@ -620,7 +620,7 @@ dim(filtered_output)
     #> [58] Matrix_1.7-6        carData_3.0-6       jsonlite_2.0.0     
     #> [61] car_3.1-5           rstatix_1.1.0       ggrepel_0.9.8      
     #> [64] Formula_1.2-6       irlba_2.4.1         scattermore_1.2    
-    #> [67] listenv_1.1.0       systemfonts_1.3.4   tidyr_1.3.2        
+    #> [67] listenv_1.1.0       systemfonts_1.3.5   tidyr_1.3.2        
     #> [70] jquerylib_0.1.4     pls_2.9-0           glue_1.8.1         
     #> [73] parallelly_1.50.0   spam_2.11-4         pkgdown_2.2.1      
     #> [76] codetools_0.2-20    cowplot_1.2.0       uwot_0.2.5         
@@ -629,7 +629,7 @@ dim(filtered_output)
     #> [85] R6_2.6.1            textshaping_1.1.0   evaluate_1.0.5     
     #> [88] lattice_0.23-1      backports_1.5.1     png_0.1-9          
     #> [91] broom_1.0.13        bslib_0.12.0        class_7.3-24       
-    #> [94] Rcpp_1.1.2          gridExtra_2.3.1     xfun_0.62          
+    #> [94] Rcpp_1.1.2          gridExtra_2.3.1     xfun_0.63          
     #> [97] fs_2.1.0            pkgconfig_2.0.3
 
 ## References
