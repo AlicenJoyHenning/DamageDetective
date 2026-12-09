@@ -14,12 +14,8 @@
 #' * Ribosomal proportion
 #' * Log-normalized MALAT1 gene expression
 #'
-#' These metrics are used to summarise cells and to label the simulated
-#' populations. Principal component analysis (PCA) is performed on the counts
-#' themselves: the log-normalized expression of mitochondrial, ribosomal and
-#' nuclear genes plus the 20 most highly expressed remaining genes (selected
-#' from the real cells) is scaled and reduced to 20 principal components,
-#' and nearest neighbours are searched in the PC embeddings.
+#' Principal component analysis (PCA) is performed on these metrics,
+#' and a Euclidean distance matrix is constructed from the PC embeddings.
 #' For each true cell, the proportion of nearest neighbours that are
 #' artificial cells (pANN) is calculated across all damage levels and the
 #' damage level with the highest pANN is assigned to the true cell.
@@ -64,6 +60,20 @@
 #' existing calls do not break).
 #'
 #' * Default is 3.
+#' @param pca_columns String vector containing the names of the metrics used
+#' for principal component analysis.
+#'
+#' There are 8 options:
+#' - features
+#' - log.features
+#' - counts
+#' - log.counts
+#' - mt.prop
+#' - rb.prop
+#' - malat1.prop
+#' - malat1
+#'
+#' Default is c("log.features", "log.counts", "mt.prop", "rb.prop").
 #' @param pK Numeric describing how many nearest neighbours are considered
 #' for pANN calculations. Note that pK is expressed as a proportion of the
 #' total cell number.
@@ -125,6 +135,7 @@ detect_damage <- function(
     target_damage = c(0.7, 1),
     damage_distribution = "left_skewed",
     distribution_steepness = "steep",
+    pca_columns = c("features", "mt.prop", "rb.prop"),
     beta_shape_parameters = NULL,
     damage_proportion = 0.2,
     seed = 7,
@@ -134,19 +145,15 @@ detect_damage <- function(
     generate_plot = TRUE,
     display_plot = TRUE,
     palette = c("grey", "#7023FD", "#E60006"),
-    filter_threshold = NA,
+    filter_threshold = 0.3,
     filter_counts = FALSE,
-    verbose = TRUE,
-    depletion_type = "unf_random",
-    nuclear_penalty = 0.25,
-    nuclear_damage_range = c(0.7, 0.95)
+    verbose = TRUE
 ) {
 
   # Data preparation
   if (isFALSE(annotated_celltypes)) annotated_celltypes <- NULL
   .check_inputs(pK, damage_proportion, filter_threshold, count_matrix,
-                annotated_celltypes, depletion_type, nuclear_penalty,
-                nuclear_damage_range)
+                annotated_celltypes)
   gene_idx <- get_organism_indices(count_matrix, organism)
 
   # Cluster cells and check clusters for entirely damaged populations
@@ -164,7 +171,7 @@ detect_damage <- function(
     count_matrix, cluster_cells, cells_to_simulate, annotated_celltypes,
     damage_proportion, ribosome_penalty, organism,
     damage_distribution, target_damage, distribution_steepness,
-    seed, verbose, depletion_type, nuclear_penalty, nuclear_damage_range
+    seed, verbose
   )
 
   matrix_combined <- .combine_matrices(damaged_matrices, count_matrix)
@@ -176,10 +183,8 @@ detect_damage <- function(
   ]
 
   # Perform PCA and nearest neighbour search
-  cells_for_pca <- rownames(metadata_stored_filtered)
-  real_cells <- cells_for_pca[metadata_stored_filtered$Damage_level == "true"]
   neighbour_indices <- .perform_pca(
-    matrix_combined, cells_for_pca, real_cells, gene_idx, pK, verbose)
+    metadata_stored_filtered, pca_columns, pK, verbose)
   
   PCA_plot <- if (generate_plot) {
   .plot_pca(attr(neighbour_indices, "pca"), metadata_stored_filtered,
@@ -188,7 +193,7 @@ detect_damage <- function(
 
   # Compute pANN and scale damage levels
   metadata_plot <- .compile_pANN(
-    metadata_stored, neighbour_indices,
+    metadata_stored, neighbour_indices, ranges,
     pK, verbose, damaged_cluster_cells
   )
 
@@ -206,12 +211,7 @@ detect_damage <- function(
 
 .check_inputs <- function(pK, damage_proportion,
                           filter_threshold, count_matrix,
-                          annotated_celltypes = NULL,
-                          depletion_type = depletion_type,
-                          nuclear_penalty = 0.25,
-                          nuclear_damage_range = c(0.7, 0.95)) {
-  .check_depletion_inputs(depletion_type, nuclear_penalty,
-                          nuclear_damage_range)
+                          annotated_celltypes = NULL) {
   if (pK > 1 || pK <= 0) {
     stop("pK must lie between 0 and 1.")
   }
@@ -446,8 +446,7 @@ detect_damage <- function(
     count_matrix, cluster_cells, cells_to_simulate, annotated_celltypes,
     damage_proportion, ribosome_penalty, organism,
     damage_distribution, target_damage, distribution_steepness,
-    seed, verbose, depletion_type,
-    nuclear_penalty = 0.25, nuclear_damage_range = c(0.7, 0.95)
+    seed, verbose
 ){
   if (verbose) {
     message("Simulating damage...")
@@ -483,9 +482,6 @@ detect_damage <- function(
       organism = organism,
       damage_distribution = damage_distribution,
       distribution_steepness = distribution_steepness,
-      depletion_type = depletion_type,
-      nuclear_penalty = nuclear_penalty,
-      nuclear_damage_range = nuclear_damage_range,
       generate_plot = FALSE,
       seed = seed
     )
@@ -512,7 +508,7 @@ detect_damage <- function(
 }
 
 
-.compute_qc_metrics <- function(matrix_combined, gene_idx) {
+.compute_qc_metrics <- function(matrix_combined, gene_idx, ranges) {
 
   # Mark damaged cells as 1 and true as 0
   Damage_level <- stringr::str_extract(
@@ -627,69 +623,26 @@ detect_damage <- function(
       override.aes = list(size = 3, alpha = 1)))
 }
 
-.perform_pca <- function(
-    count_matrix, cells, real_cells, gene_idx, pK, verbose,
-    n_top_genes = 20, n_pcs = 20
-) {
-  # count_matrix : genes x cells counts (real + simulated cells)
-  # cells        : barcodes to embed, in the order of the QC metadata
-  #                (damaged-cluster cells already removed)
-  # real_cells   : barcodes of the real (non-simulated) cells, used to choose
-  #                the top expressed genes
-  if (is.null(real_cells) || length(intersect(real_cells, cells)) == 0) {
-    real_cells <- cells
-  }
-  gene_names <- rownames(count_matrix)
+.perform_pca <- function(metadata_stored, pca_columns, pK, verbose) {
 
-  # Genes of interest: mitochondrial, ribosomal and nuclear genes
-  mito_genes <- grep(gene_idx$mito_pattern, gene_names, value = TRUE)
-  ribo_genes <- grep(gene_idx$ribo_pattern, gene_names, value = TRUE)
-  nuclear_genes <- gene_idx$nuclear[gene_idx$nuclear %in% gene_names]
-  gene_set <- unique(c(mito_genes, ribo_genes, nuclear_genes))
-
-  # Plus the most highly expressed remaining genes in the real cells
-  if (n_top_genes > 0) {
-    gene_totals <- Matrix::rowSums(
-      count_matrix[, intersect(real_cells, cells), drop = FALSE]
-    )
-    gene_totals <- gene_totals[!names(gene_totals) %in% gene_set]
-    top_genes <- names(sort(gene_totals, decreasing = TRUE))[
-      seq_len(min(n_top_genes, length(gene_totals)))
-    ]
-    gene_set <- c(gene_set, top_genes)
+  # Adjust heavily skewed data
+  skew_val <- e1071::skewness(metadata_stored$mt.prop, na.rm = TRUE)
+  skew_test <- !is.na(skew_val) && skew_val > 1.5
+  if (skew_test) {
+    pca_columns <- c("log.features", "log.counts", "mt.logit", "rb.prop")
   }
 
-  # Log-normalise the selected genes. Library size is taken from the full
-  # matrix so that loss of cytoplasmic RNA still shows up as a change in the
-  # mitochondrial / ribosomal / nuclear signal.
-  lib_size <- Matrix::colSums(count_matrix)[cells]
-  lib_size[lib_size == 0] <- 1
-  x <- t(as.matrix(count_matrix[gene_set, cells, drop = FALSE]))
-  x <- log1p(x * (1e4 / lib_size))
-
-  # Scale genes (clipped at +/-10 as in Seurat::ScaleData), dropping genes
-  # with no variance
-  gene_sd <- apply(x, 2, stats::sd)
-  keep <- !is.na(gene_sd) & gene_sd > 0
-  if (sum(keep) < 2) {
-    stop("Too few variable genes to perform PCA on the selected gene set.")
+  malat_test <- (max(metadata_stored$malat1.prop) >= 0.5)
+  if (malat_test) {
+    pca_columns <- c("log.features", "mt.prop", "malat1.prop")
   }
-  x <- scale(x[, keep, drop = FALSE], center = TRUE, scale = gene_sd[keep])
-  x[x > 10] <- 10
-  x[x < -10] <- -10
 
-  # PCA on the scaled expression
-  n_pcs <- min(n_pcs, ncol(x), nrow(x) - 1)
-  pca_result <- stats::prcomp(
-    x, center = FALSE, scale. = FALSE, rank. = n_pcs
-  )
-  pca_data <- pca_result$x[, seq_len(n_pcs), drop = FALSE]
-  rownames(pca_data) <- cells
-  total_var <- sum(x^2) / (nrow(x) - 1)
-  var_explained <- pca_result$sdev[seq_len(n_pcs)]^2 / total_var
+  qc_pcs <- length(pca_columns)
+  metadata_pca <- metadata_stored[, pca_columns]
+  pca_result <- prcomp(metadata_pca, center = TRUE, scale. = TRUE)
+  k <- round(pK * nrow(metadata_stored), 0)
 
-  # Nearest neighbour search on the cell embeddings
-  k <- round(pK * length(cells), 0)
+  pca_data <- pca_result$x[, 1:qc_pcs, drop = FALSE]
   ann <- RcppHNSW::hnsw_build(
     pca_data,
     distance = "euclidean",
@@ -713,7 +666,7 @@ detect_damage <- function(
     rm(neighbours)
   }
   attr(idx, "pca") <- pca_data
-  attr(idx, "var_explained") <- var_explained
+  attr(idx, "var_explained") <- pca_result$sdev^2 / sum(pca_result$sdev^2)
   idx
 }
 
@@ -732,7 +685,7 @@ detect_damage <- function(
 }
 
 .compile_pANN <- function(
-    metadata_stored, neighbour_indices,
+    metadata_stored, neighbour_indices, ranges,
     pK, verbose, damaged_cluster_cells
 ) {
 
@@ -859,11 +812,8 @@ detect_damage <- function(
     dens <- density(simulated_output$DamageDetective, from = 0, to = 1, n = 1000)
     y <- dens$y
     x <- dens$x
-    filter_threshold <- .find_pann_threshold(x, y, default = 0.3)
+    filter_threshold <- .find_pann_threshold(x, y)
 
-    if (verbose){
-      message(" ... ", round(filter_threshold, 2), " suggested threshold.")
-    }
     if (generate_plot){
       plot_data <- data.frame(x = x, y = y)
 
@@ -885,6 +835,10 @@ detect_damage <- function(
           x = "pANN",
           y = "Density"
         )
+    }
+
+    if (verbose){
+      message(" ... ", round(filter_threshold, 2), " suggested threshold.")
     }
   }
 
@@ -944,11 +898,11 @@ detect_damage <- function(
   return(output)
 }
 
-.find_pann_threshold <- function(x, y, default = 0.3,
+.find_pann_threshold <- function(x, y, default = 0.7,
                                  min_height = 0.1,
                                  min_depth  = 0.2,
-                                 flat_height = 0.3,
-                                 flat_default = 0.75) {
+                                 flat_height = 0.3,   # secondary peaks must reach this (density scaled to max = 1)
+                                 flat_default = 0.9) {
   dy <- diff(y)
 
   # Interior peaks, plus the edges if the density is highest there
