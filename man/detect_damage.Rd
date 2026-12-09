@@ -24,7 +24,10 @@ detect_damage(
   palette = c("grey", "#7023FD", "#E60006"),
   filter_threshold = 0.3,
   filter_counts = FALSE,
-  verbose = TRUE
+  verbose = TRUE,
+  depletion_type = "abun_random",
+  nuclear_penalty = 0.25,
+  nuclear_damage_range = c(0.7, 0.95)
 )
 }
 \arguments{
@@ -198,6 +201,42 @@ is returned.
 should be displayed in the console.
 \itemize{
 \item Default is TRUE.
+}}
+
+\item{depletion_type}{String specifying how transcripts are sampled for
+removal. Sampling is always without replacement, and the nuclear
+multiplier set by \code{nuclear_penalty} applies in every option. There are
+four options:
+\itemize{
+\item "abun_random": probability of loss weighted by gene abundance, with the
+ribosomal penalty applied.
+\item "abun_random_noribo": weighted by gene abundance, no ribosomal penalty.
+\item "unf_random": every transcript equally likely to be lost, no ribosomal
+penalty.
+\item "unf_random_ribo": every transcript equally likely to be lost, with the
+ribosomal penalty applied.
+\item Default is "abun_random".
+}}
+
+\item{nuclear_penalty}{Numeric between 0 and 1 specifying the factor by which
+the probability of losing a nuclear transcript is multiplied when nuclear
+genes first enter the sampling set. Nuclear genes are excluded from
+sampling entirely in cells whose target damage is below the lower bound of
+\code{nuclear_damage_range}. At the lower bound they enter with this reduced
+probability, which then increases linearly until it matches that of
+cytoplasmic transcripts at the upper bound of \code{nuclear_damage_range}. This
+is evaluated per cell, using each cell's own target damage level, and
+applies to all depletion types. Values closer to 0 represent a greater
+penalty. Nuclear genes are defined by the \code{nuclear} element of \code{organism}.
+\itemize{
+\item Default is 0.25.
+}}
+
+\item{nuclear_damage_range}{Numeric vector of length two giving the
+target damage level at which nuclear genes enter the sampling set and the
+level at which they become as vulnerable as cytoplasmic RNA.
+\itemize{
+\item Default is c(0.7, 0.95).
 }}
 }
 \value{

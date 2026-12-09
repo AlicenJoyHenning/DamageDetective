@@ -12,14 +12,16 @@ simulate_counts(
   damage_distribution = "left_skewed",
   distribution_steepness = "steep",
   beta_shape_parameters = NULL,
-  ribosome_penalty = 0.5,
+  ribosome_penalty = 0.4,
   depletion_type = "abun_random",
   generate_plot = TRUE,
   palette = c("grey", "#7023FD", "#E60006"),
   plot_ribosomal_penalty = FALSE,
   display_plot = TRUE,
   seed = 7,
-  organism = "Hsap"
+  organism = "Hsap",
+  nuclear_penalty = 0.25,
+  nuclear_damage_range = c(0.7, 0.95)
 )
 }
 \arguments{
@@ -86,9 +88,18 @@ Here, values closer to 0 represent a greater penalty.
 \item Default is 1.
 }}
 
-\item{depletion_type}{Specify whether the transcript sampling is
-weighted by gene abundance.
+\item{depletion_type}{String specifying how transcripts are sampled for
+removal. Sampling is always without replacement, and the nuclear
+multiplier set by \code{nuclear_penalty} applies in every option. There are
+four options:
 \itemize{
+\item "abun_random": probability of loss weighted by gene abundance, with the
+ribosomal penalty applied.
+\item "abun_random_noribo": weighted by gene abundance, no ribosomal penalty.
+\item "unf_random": every transcript equally likely to be lost, no ribosomal
+penalty.
+\item "unf_random_ribo": every transcript equally likely to be lost, with the
+ribosomal penalty applied.
 \item Default is "abun_random".
 }}
 
@@ -147,6 +158,27 @@ ribo_pattern = "^(RPS|RPL)",
 nuclear = c("NEAT1","XIST", "MALAT1"))
 \item Default is "Hsap"
 }}
+
+\item{nuclear_penalty}{Numeric between 0 and 1 specifying the factor by which
+the probability of losing a nuclear transcript is multiplied when nuclear
+genes first enter the sampling set. Nuclear genes are excluded from
+sampling entirely in cells whose target damage is below the lower bound of
+\code{nuclear_damage_range}. At the lower bound they enter with this reduced
+probability, which then increases linearly until it matches that of
+cytoplasmic transcripts at the upper bound of \code{nuclear_damage_range}. This
+is evaluated per cell, using each cell's own target damage level, and
+applies to all depletion types. Values closer to 0 represent a greater
+penalty. Nuclear genes are defined by the \code{nuclear} element of \code{organism}.
+\itemize{
+\item Default is 0.25.
+}}
+
+\item{nuclear_damage_range}{Numeric vector of length two giving the
+target damage level at which nuclear genes enter the sampling set and the
+level at which they become as vulnerable as cytoplasmic RNA.
+\itemize{
+\item Default is c(0.7, 0.95).
+}}
 }
 \value{
 A list containing the altered count matrix, a data frame with summary
@@ -174,7 +206,12 @@ proportion of RNA loss. The total number of transcripts to be removed is
 determined, and perturbation is applied through weighted sampling without
 replacement from cytoplasmic gene counts. Here, the probability of
 transcript loss is determined by gene abundance, with highly expressed genes
-more likely to lose transcripts. Once the target RNA loss is reached, the
+more likely to lose transcripts (or is uniform, depending on
+\code{depletion_type}). Nuclear-retained transcripts are protected in cells with
+low-to-moderate damage, enter the sampling set at a reduced probability
+(\code{nuclear_penalty}) once a cell's target damage reaches the lower bound of
+\code{nuclear_damage_range}, and become as vulnerable as cytoplasmic RNA at the
+upper bound. Once the target RNA loss is reached, the
 cell's expression profile is updated, and the process repeats for all
 selected cells.
 }

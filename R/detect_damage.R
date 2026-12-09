@@ -147,13 +147,17 @@ detect_damage <- function(
     palette = c("grey", "#7023FD", "#E60006"),
     filter_threshold = 0.3,
     filter_counts = FALSE,
-    verbose = TRUE
+    verbose = TRUE,
+    depletion_type = "abun_random",
+    nuclear_penalty = 0.25,
+    nuclear_damage_range = c(0.7, 0.95)
 ) {
 
   # Data preparation
   if (isFALSE(annotated_celltypes)) annotated_celltypes <- NULL
   .check_inputs(pK, damage_proportion, filter_threshold, count_matrix,
-                annotated_celltypes)
+                annotated_celltypes, depletion_type, nuclear_penalty,
+                nuclear_damage_range)
   gene_idx <- get_organism_indices(count_matrix, organism)
 
   # Cluster cells and check clusters for entirely damaged populations
@@ -171,7 +175,7 @@ detect_damage <- function(
     count_matrix, cluster_cells, cells_to_simulate, annotated_celltypes,
     damage_proportion, ribosome_penalty, organism,
     damage_distribution, target_damage, distribution_steepness,
-    seed, verbose
+    seed, verbose, depletion_type, nuclear_penalty, nuclear_damage_range
   )
 
   matrix_combined <- .combine_matrices(damaged_matrices, count_matrix)
@@ -211,7 +215,12 @@ detect_damage <- function(
 
 .check_inputs <- function(pK, damage_proportion,
                           filter_threshold, count_matrix,
-                          annotated_celltypes = NULL) {
+                          annotated_celltypes = NULL,
+                          depletion_type = "abun_random",
+                          nuclear_penalty = 0.25,
+                          nuclear_damage_range = c(0.7, 0.95)) {
+  .check_depletion_inputs(depletion_type, nuclear_penalty,
+                          nuclear_damage_range)
   if (pK > 1 || pK <= 0) {
     stop("pK must lie between 0 and 1.")
   }
@@ -446,7 +455,8 @@ detect_damage <- function(
     count_matrix, cluster_cells, cells_to_simulate, annotated_celltypes,
     damage_proportion, ribosome_penalty, organism,
     damage_distribution, target_damage, distribution_steepness,
-    seed, verbose
+    seed, verbose, depletion_type = "abun_random",
+    nuclear_penalty = 0.25, nuclear_damage_range = c(0.7, 0.95)
 ){
   if (verbose) {
     message("Simulating damage...")
@@ -482,6 +492,9 @@ detect_damage <- function(
       organism = organism,
       damage_distribution = damage_distribution,
       distribution_steepness = distribution_steepness,
+      depletion_type = depletion_type,
+      nuclear_penalty = nuclear_penalty,
+      nuclear_damage_range = nuclear_damage_range,
       generate_plot = FALSE,
       seed = seed
     )

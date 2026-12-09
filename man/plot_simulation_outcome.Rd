@@ -8,7 +8,9 @@ plot_simulation_outcome(
   qc_summary,
   target_damage = c(0.1, 0.8),
   palette = c("grey", "#7023FD", "#E60006"),
-  base_size = 14
+  base_size = 14,
+  count_matrix = NULL,
+  organism = "Hsap"
 )
 }
 \arguments{
@@ -16,22 +18,38 @@ plot_simulation_outcome(
 cells.}
 
 \item{target_damage}{Numeric vector specifying the target damage levels
-for color scaling.}
+for colour scaling.}
 
-\item{palette}{A character vector specifying the color gradient used for
-coloring the damage levels.}
+\item{palette}{A character vector specifying the colour gradient used for
+colouring the damage levels.}
+
+\item{base_size}{Numeric base font size for the plots.}
+
+\item{count_matrix}{The altered count matrix (genes in rows, cells in
+columns; a base matrix or sparse Matrix) used to compute gene dropout. If
+NULL, the dropout panel is omitted.}
+
+\item{organism}{String ("Hsap" or "Mmus") or a named list, as accepted by
+\code{simulate_counts()}, defining the mitochondrial, ribosomal and nuclear
+genes used to color the dropout panel.}
 }
 \value{
-A \code{ggplot2} object representing the combined plot of altered
-and unaltered counts.
+A \code{ggplot2}/\code{patchwork} object containing the altered-count plots.
 }
 \description{
-Function to generate quality control plots for altered and unaltered counts.
+Function to generate quality control plots for the altered counts.
 }
 \details{
-This function generates a combined plot showing the distributions of
-various quality control metrics (such as mitochondrial and ribosomal
-proportions) before and after damage simulation. It compares unaltered
-counts against altered counts for a more comprehensive assessment.
+This function generates a combined plot of the altered (post-simulation)
+data only, made up of three panels:
+\enumerate{
+\item mitochondrial proportion against the number of features, with cells
+coloured by their damage level;
+\item mitochondrial proportion against ribosomal proportion, with cells
+coloured by their damage level;
+\item gene dropout (percentage of cells in which a gene is not detected)
+against mean gene expression, showing the data points only, colored by
+gene group (mitochondrial, ribosomal, nuclear or other).
+}
 }
 \keyword{internal}
