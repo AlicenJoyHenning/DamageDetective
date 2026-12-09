@@ -144,15 +144,14 @@ detection_results <- detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 15:16:22 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 15:16:22 Finished building index
+#> 20:11:38 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 20:11:38 Finished building index
 #> Computing pANN...
-#>  ... 0.75 suggested threshold.
 #> Completed.
 
 # View the resulting count matrix
 dim(detection_results$output)
-#> [1] 32738   452
+#> [1] 32738   451
 
 # View the plot 
 detection_results$plot
