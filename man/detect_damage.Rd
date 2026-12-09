@@ -12,7 +12,6 @@ detect_damage(
   target_damage = c(0.7, 1),
   damage_distribution = "left_skewed",
   distribution_steepness = "steep",
-  pca_columns = c("features", "mt.prop", "rb.prop"),
   beta_shape_parameters = NULL,
   damage_proportion = 0.2,
   seed = 7,
@@ -22,10 +21,10 @@ detect_damage(
   generate_plot = TRUE,
   display_plot = TRUE,
   palette = c("grey", "#7023FD", "#E60006"),
-  filter_threshold = 0.3,
+  filter_threshold = NA,
   filter_counts = FALSE,
   verbose = TRUE,
-  depletion_type = "abun_random",
+  depletion_type = "unf_random",
   nuclear_penalty = 0.25,
   nuclear_damage_range = c(0.7, 0.95)
 )
@@ -99,23 +98,6 @@ apparent skewness.There are three valid options:
 \item "steep"
 \item Default is "steep"
 }}
-
-\item{pca_columns}{String vector containing the names of the metrics used
-for principal component analysis.
-
-There are 8 options:
-\itemize{
-\item features
-\item log.features
-\item counts
-\item log.counts
-\item mt.prop
-\item rb.prop
-\item malat1.prop
-\item malat1
-}
-
-Default is c("log.features", "log.counts", "mt.prop", "rb.prop").}
 
 \item{beta_shape_parameters}{Numeric vector that allows for the shape
 parameters of the beta distribution to defined explicitly. This offers
@@ -264,8 +246,12 @@ merged and pre-processed to compute the following quality control metrics:
 \item Log-normalized MALAT1 gene expression
 }
 
-Principal component analysis (PCA) is performed on these metrics,
-and a Euclidean distance matrix is constructed from the PC embeddings.
+These metrics are used to summarise cells and to label the simulated
+populations. Principal component analysis (PCA) is performed on the counts
+themselves: the log-normalized expression of mitochondrial, ribosomal and
+nuclear genes plus the 20 most highly expressed remaining genes (selected
+from the real cells) is scaled and reduced to 20 principal components,
+and nearest neighbours are searched in the PC embeddings.
 For each true cell, the proportion of nearest neighbours that are
 artificial cells (pANN) is calculated across all damage levels and the
 damage level with the highest pANN is assigned to the true cell.

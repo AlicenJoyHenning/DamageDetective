@@ -13,7 +13,7 @@ simulate_counts(
   distribution_steepness = "steep",
   beta_shape_parameters = NULL,
   ribosome_penalty = 0.4,
-  depletion_type = "abun_random",
+  depletion_type = "unf_random",
   generate_plot = TRUE,
   palette = c("grey", "#7023FD", "#E60006"),
   plot_ribosomal_penalty = FALSE,

@@ -337,7 +337,7 @@ plot_gene_dropout <- function(
       )
     ) +
     ggplot2::labs(
-      x = "Mean expression (log1p)", y = "% Dropout", color = "Gene group"
+      x = "Mean expression (log1p)", y = "% Dropout", color = "Gene set"
     ) +
     ggplot2::theme_minimal(base_size = base_size) +
     ggplot2::theme(
