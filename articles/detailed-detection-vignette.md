@@ -403,7 +403,7 @@ penalty <- DamageDetective::select_penalty(
 #> Testing penalty of 0.25...
 #> Stopping early: dTNN is no longer improving.
 penalty
-#> [1] 0.15
+#> [1] 0.1
 ```
 
 As seen above, the `select_penalty` function generates artificial cells
@@ -505,9 +505,10 @@ detection_output <- DamageDetective::detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 08:52:58 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 08:52:58 Finished building index
+#> 15:16:08 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 15:16:08 Finished building index
 #> Computing pANN...
+#>  ... 0.75 suggested threshold.
 ```
 
 ![Scatter plot showing the outcome damage detection where cells of the
@@ -521,7 +522,11 @@ damage.](detailed-detection-vignette_files/figure-html/run_detection-2.png)![Sca
 plot showing the outcome damage detection where cells of the input data
 are coloured according to the estimated level of damage with grey being
 no damage, purple being light damage, and red being heavy
-damage.](detailed-detection-vignette_files/figure-html/run_detection-3.png)
+damage.](detailed-detection-vignette_files/figure-html/run_detection-3.png)![Scatter
+plot showing the outcome damage detection where cells of the input data
+are coloured according to the estimated level of damage with grey being
+no damage, purple being light damage, and red being heavy
+damage.](detailed-detection-vignette_files/figure-html/run_detection-4.png)
 
     #> Completed.
 

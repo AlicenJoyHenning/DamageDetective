@@ -109,7 +109,7 @@ penalty <- select_penalty(
 #> Testing penalty of 0.2...
 #> Maximum penalty trials reached (3). Stopping.
 penalty
-#> [1] 0.15
+#> [1] 0.1
 ```
 
 #### `filter_threshold`
@@ -144,14 +144,15 @@ detection_results <- detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 08:53:09 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 08:53:09 Finished building index
+#> 15:16:22 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 15:16:22 Finished building index
 #> Computing pANN...
+#>  ... 0.75 suggested threshold.
 #> Completed.
 
 # View the resulting count matrix
 dim(detection_results$output)
-#> [1] 32738   451
+#> [1] 32738   452
 
 # View the plot 
 detection_results$plot

@@ -15,7 +15,6 @@ detect_damage(
   target_damage = c(0.7, 1),
   damage_distribution = "left_skewed",
   distribution_steepness = "steep",
-  pca_columns = c("features", "mt.prop", "rb.prop"),
   beta_shape_parameters = NULL,
   damage_proportion = 0.2,
   seed = 7,
@@ -25,10 +24,10 @@ detect_damage(
   generate_plot = TRUE,
   display_plot = TRUE,
   palette = c("grey", "#7023FD", "#E60006"),
-  filter_threshold = 0.3,
+  filter_threshold = NA,
   filter_counts = FALSE,
   verbose = TRUE,
-  depletion_type = "abun_random",
+  depletion_type = "unf_random",
   nuclear_penalty = 0.25,
   nuclear_damage_range = c(0.7, 0.95)
 )
@@ -118,31 +117,6 @@ detect_damage(
   - "steep"
 
   - Default is "steep"
-
-- pca_columns:
-
-  String vector containing the names of the metrics used for principal
-  component analysis.
-
-  There are 8 options:
-
-  - features
-
-  - log.features
-
-  - counts
-
-  - log.counts
-
-  - mt.prop
-
-  - rb.prop
-
-  - malat1.prop
-
-  - malat1
-
-  Default is c("log.features", "log.counts", "mt.prop", "rb.prop").
 
 - beta_shape_parameters:
 
@@ -310,13 +284,17 @@ following quality control metrics:
 
 - Log-normalized MALAT1 gene expression
 
-Principal component analysis (PCA) is performed on these metrics, and a
-Euclidean distance matrix is constructed from the PC embeddings. For
-each true cell, the proportion of nearest neighbours that are artificial
-cells (pANN) is calculated across all damage levels and the damage level
-with the highest pANN is assigned to the true cell. Finally, cells
-exceeding a specified damage threshold, `filter_threshold`, are marked
-as damaged.
+These metrics are used to summarise cells and to label the simulated
+populations. Principal component analysis (PCA) is performed on the
+counts themselves: the log-normalized expression of mitochondrial,
+ribosomal and nuclear genes plus the 20 most highly expressed remaining
+genes (selected from the real cells) is scaled and reduced to 20
+principal components, and nearest neighbours are searched in the PC
+embeddings. For each true cell, the proportion of nearest neighbours
+that are artificial cells (pANN) is calculated across all damage levels
+and the damage level with the highest pANN is assigned to the true cell.
+Finally, cells exceeding a specified damage threshold,
+`filter_threshold`, are marked as damaged.
 
 Before simulation, cells are clustered on their mitochondrial and
 ribosomal gene expression and each cluster is labelled as 'viable',
@@ -352,8 +330,9 @@ test <- detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 08:52:43 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 08:52:43 Finished building index
+#> 15:15:50 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 15:15:50 Finished building index
 #> Computing pANN...
+#>  ... 0.75 suggested threshold.
 #> Completed.
 ```
