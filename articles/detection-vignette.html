@@ -56,7 +56,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>DamageDetective Overview</h1>
             
-            <h4 data-toc-skip class="date">Compiled: December 09,
+            <h4 data-toc-skip class="date">Compiled: December 10,
 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/alicenjoyhenning/DamageDetective/blob/main/vignettes/detection-vignette.Rmd" class="external-link"><code>vignettes/detection-vignette.Rmd</code></a></small>
@@ -205,14 +205,15 @@ pre-processing.</p>
 <span><span class="co">#&gt; Clustering cells...</span></span>
 <span><span class="co">#&gt; Checking clusters...</span></span>
 <span><span class="co">#&gt; Simulating damage...</span></span>
-<span><span class="co">#&gt; 20:11:38 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads</span></span>
-<span><span class="co">#&gt; 20:11:38 Finished building index</span></span>
+<span><span class="co">#&gt; 06:11:49 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads</span></span>
+<span><span class="co">#&gt; 06:11:49 Finished building index</span></span>
 <span><span class="co">#&gt; Computing pANN...</span></span>
+<span><span class="co">#&gt;  ... 0.95 suggested threshold.</span></span>
 <span><span class="co">#&gt; Completed.</span></span>
 <span></span>
 <span><span class="co"># View the resulting count matrix</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">detection_results</span><span class="op">$</span><span class="va">output</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 32738   451</span></span>
+<span><span class="co">#&gt; [1] 32738   452</span></span>
 <span></span>
 <span><span class="co"># View the plot </span></span>
 <span><span class="va">detection_results</span><span class="op">$</span><span class="va">plot</span></span></code></pre></div>
@@ -259,7 +260,7 @@ pre-processing.</p>
 <span><span class="co">#&gt;  [34] fastDummies_1.7.6   e1071_1.7-17        future_1.83.0      </span></span>
 <span><span class="co">#&gt;  [37] progressr_1.1.0     ggplot2_4.0.5       globals_0.20.0     </span></span>
 <span><span class="co">#&gt;  [40] scales_1.4.0        MASS_7.3-66         ggridges_0.5.7     </span></span>
-<span><span class="co">#&gt;  [43] cli_3.6.6           rmarkdown_2.32      ragg_1.5.2         </span></span>
+<span><span class="co">#&gt;  [43] cli_3.6.6           rmarkdown_2.32      ragg_1.6.0         </span></span>
 <span><span class="co">#&gt;  [46] generics_0.1.4      Seurat_6.0.1        otel_0.3.0         </span></span>
 <span><span class="co">#&gt;  [49] ica_1.0-3           future.apply_1.21.0 RSpectra_0.16-2    </span></span>
 <span><span class="co">#&gt;  [52] sctransform_0.4.3   httr_1.4.9          reshape2_1.4.5     </span></span>

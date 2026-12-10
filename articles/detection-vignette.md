@@ -144,14 +144,15 @@ detection_results <- detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 20:11:38 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 20:11:38 Finished building index
+#> 06:11:49 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 06:11:49 Finished building index
 #> Computing pANN...
+#>  ... 0.95 suggested threshold.
 #> Completed.
 
 # View the resulting count matrix
 dim(detection_results$output)
-#> [1] 32738   451
+#> [1] 32738   452
 
 # View the plot 
 detection_results$plot
@@ -199,7 +200,7 @@ detection_results$plot
     #>  [34] fastDummies_1.7.6   e1071_1.7-17        future_1.83.0      
     #>  [37] progressr_1.1.0     ggplot2_4.0.5       globals_0.20.0     
     #>  [40] scales_1.4.0        MASS_7.3-66         ggridges_0.5.7     
-    #>  [43] cli_3.6.6           rmarkdown_2.32      ragg_1.5.2         
+    #>  [43] cli_3.6.6           rmarkdown_2.32      ragg_1.6.0         
     #>  [46] generics_0.1.4      Seurat_6.0.1        otel_0.3.0         
     #>  [49] ica_1.0-3           future.apply_1.21.0 RSpectra_0.16-2    
     #>  [52] sctransform_0.4.3   httr_1.4.9          reshape2_1.4.5     

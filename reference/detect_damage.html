@@ -50,7 +50,6 @@ input count matrix, where 'damage' is defined by the loss of cytoplasmic RNA.</p
 <span>  target_damage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>  damage_distribution <span class="op">=</span> <span class="st">"left_skewed"</span>,</span>
 <span>  distribution_steepness <span class="op">=</span> <span class="st">"steep"</span>,</span>
-<span>  pca_columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"features"</span>, <span class="st">"mt.prop"</span>, <span class="st">"rb.prop"</span><span class="op">)</span>,</span>
 <span>  beta_shape_parameters <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  damage_proportion <span class="op">=</span> <span class="fl">0.2</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">7</span>,</span>
@@ -60,9 +59,12 @@ input count matrix, where 'damage' is defined by the loss of cytoplasmic RNA.</p
 <span>  generate_plot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  display_plot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey"</span>, <span class="st">"#7023FD"</span>, <span class="st">"#E60006"</span><span class="op">)</span>,</span>
-<span>  filter_threshold <span class="op">=</span> <span class="fl">0.3</span>,</span>
+<span>  filter_threshold <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  filter_counts <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  depletion_type <span class="op">=</span> <span class="st">"unf_random"</span>,</span>
+<span>  nuclear_penalty <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>  nuclear_damage_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">0.95</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -134,20 +136,6 @@ apparent skewness.There are three valid options:</p><ul><li><p>"shallow"</p></li
 <li><p>"steep"</p></li>
 <li><p>Default is "steep"</p></li>
 </ul></dd>
-
-
-<dt id="arg-pca-columns">pca_columns<a class="anchor" aria-label="anchor" href="#arg-pca-columns"></a></dt>
-<dd><p>String vector containing the names of the metrics used
-for principal component analysis.</p>
-<p>There are 8 options:</p><ul><li><p>features</p></li>
-<li><p>log.features</p></li>
-<li><p>counts</p></li>
-<li><p>log.counts</p></li>
-<li><p>mt.prop</p></li>
-<li><p>rb.prop</p></li>
-<li><p>malat1.prop</p></li>
-<li><p>malat1</p></li>
-</ul><p>Default is c("log.features", "log.counts", "mt.prop", "rb.prop").</p></dd>
 
 
 <dt id="arg-beta-shape-parameters">beta_shape_parameters<a class="anchor" aria-label="anchor" href="#arg-beta-shape-parameters"></a></dt>
@@ -235,6 +223,42 @@ is returned.</p><ul><li><p>Default is FALSE.</p></li>
 should be displayed in the console.</p><ul><li><p>Default is TRUE.</p></li>
 </ul></dd>
 
+
+<dt id="arg-depletion-type">depletion_type<a class="anchor" aria-label="anchor" href="#arg-depletion-type"></a></dt>
+<dd><p>String specifying how transcripts are sampled for
+removal. Sampling is always without replacement, and the nuclear
+multiplier set by <code>nuclear_penalty</code> applies in every option. There are
+four options:</p><ul><li><p>"abun_random": probability of loss weighted by gene abundance, with the
+ribosomal penalty applied.</p></li>
+<li><p>"abun_random_noribo": weighted by gene abundance, no ribosomal penalty.</p></li>
+<li><p>"unf_random": every transcript equally likely to be lost, no ribosomal
+penalty.</p></li>
+<li><p>"unf_random_ribo": every transcript equally likely to be lost, with the
+ribosomal penalty applied.</p></li>
+<li><p>Default is "abun_random".</p></li>
+</ul></dd>
+
+
+<dt id="arg-nuclear-penalty">nuclear_penalty<a class="anchor" aria-label="anchor" href="#arg-nuclear-penalty"></a></dt>
+<dd><p>Numeric between 0 and 1 specifying the factor by which
+the probability of losing a nuclear transcript is multiplied when nuclear
+genes first enter the sampling set. Nuclear genes are excluded from
+sampling entirely in cells whose target damage is below the lower bound of
+<code>nuclear_damage_range</code>. At the lower bound they enter with this reduced
+probability, which then increases linearly until it matches that of
+cytoplasmic transcripts at the upper bound of <code>nuclear_damage_range</code>. This
+is evaluated per cell, using each cell's own target damage level, and
+applies to all depletion types. Values closer to 0 represent a greater
+penalty. Nuclear genes are defined by the <code>nuclear</code> element of <code>organism</code>.</p><ul><li><p>Default is 0.25.</p></li>
+</ul></dd>
+
+
+<dt id="arg-nuclear-damage-range">nuclear_damage_range<a class="anchor" aria-label="anchor" href="#arg-nuclear-damage-range"></a></dt>
+<dd><p>Numeric vector of length two giving the
+target damage level at which nuclear genes enter the sampling set and the
+level at which they become as vulnerable as cytoplasmic RNA.</p><ul><li><p>Default is c(0.7, 0.95).</p></li>
+</ul></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -255,8 +279,12 @@ merged and pre-processed to compute the following quality control metrics:</p><u
 <li><p>Mitochondrial proportion</p></li>
 <li><p>Ribosomal proportion</p></li>
 <li><p>Log-normalized MALAT1 gene expression</p></li>
-</ul><p>Principal component analysis (PCA) is performed on these metrics,
-and a Euclidean distance matrix is constructed from the PC embeddings.
+</ul><p>These metrics are used to summarise cells and to label the simulated
+populations. Principal component analysis (PCA) is performed on the counts
+themselves: the log-normalized expression of mitochondrial, ribosomal and
+nuclear genes plus the 20 most highly expressed remaining genes (selected
+from the real cells) is scaled and reduced to 20 principal components,
+and nearest neighbours are searched in the PC embeddings.
 For each true cell, the proportion of nearest neighbours that are
 artificial cells (pANN) is calculated across all damage levels and the
 damage level with the highest pANN is assigned to the true cell.
@@ -294,9 +322,10 @@ Nearest neighbours. <em>Cell Systems, 8</em>(4), 329-337.e4.
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Clustering cells...</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Checking clusters...</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Simulating damage...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 20:11:07 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 20:11:07 Finished building index</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 06:11:18 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 06:11:18 Finished building index</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Computing pANN...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  ... 0.95 suggested threshold.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Completed.</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
