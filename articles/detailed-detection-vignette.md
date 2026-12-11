@@ -403,7 +403,7 @@ penalty <- DamageDetective::select_penalty(
 #> Testing penalty of 0.25...
 #> Stopping early: dTNN is no longer improving.
 penalty
-#> [1] 0.1
+#> [1] 0.15
 ```
 
 As seen above, the `select_penalty` function generates artificial cells
@@ -505,10 +505,9 @@ detection_output <- DamageDetective::detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 06:11:36 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 06:11:36 Finished building index
+#> 06:59:18 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 06:59:18 Finished building index
 #> Computing pANN...
-#>  ... 0.95 suggested threshold.
 ```
 
 ![Scatter plot showing the outcome damage detection where cells of the
@@ -522,11 +521,7 @@ damage.](detailed-detection-vignette_files/figure-html/run_detection-2.png)![Sca
 plot showing the outcome damage detection where cells of the input data
 are coloured according to the estimated level of damage with grey being
 no damage, purple being light damage, and red being heavy
-damage.](detailed-detection-vignette_files/figure-html/run_detection-3.png)![Scatter
-plot showing the outcome damage detection where cells of the input data
-are coloured according to the estimated level of damage with grey being
-no damage, purple being light damage, and red being heavy
-damage.](detailed-detection-vignette_files/figure-html/run_detection-4.png)
+damage.](detailed-detection-vignette_files/figure-html/run_detection-3.png)
 
     #> Completed.
 
@@ -621,11 +616,11 @@ dim(filtered_output)
     #> [46] ica_1.0-3           future.apply_1.21.0 RSpectra_0.16-2    
     #> [49] sctransform_0.4.3   httr_1.4.9          reshape2_1.4.5     
     #> [52] pbapply_1.7-5       cachem_1.1.0        proxy_0.4-29       
-    #> [55] parallel_4.6.2      matrixStats_1.5.0   vctrs_0.7.3        
+    #> [55] parallel_4.6.2      matrixStats_1.5.0   vctrs_0.7.4        
     #> [58] Matrix_1.7-6        carData_3.0-6       jsonlite_2.0.0     
     #> [61] car_3.1-5           rstatix_1.1.0       ggrepel_0.9.8      
     #> [64] Formula_1.2-6       irlba_2.4.1         scattermore_1.2    
-    #> [67] listenv_1.1.0       systemfonts_1.3.5   tidyr_1.3.2        
+    #> [67] listenv_1.1.0       systemfonts_1.3.6   tidyr_1.3.2        
     #> [70] jquerylib_0.1.4     pls_2.9-0           glue_1.8.1         
     #> [73] parallelly_1.50.0   spam_2.11-4         pkgdown_2.2.1      
     #> [76] codetools_0.2-20    cowplot_1.2.0       uwot_0.2.5         

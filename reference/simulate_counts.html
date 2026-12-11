@@ -50,16 +50,14 @@ existing cells.</p>
 <span>  damage_distribution <span class="op">=</span> <span class="st">"left_skewed"</span>,</span>
 <span>  distribution_steepness <span class="op">=</span> <span class="st">"steep"</span>,</span>
 <span>  beta_shape_parameters <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  ribosome_penalty <span class="op">=</span> <span class="fl">0.4</span>,</span>
-<span>  depletion_type <span class="op">=</span> <span class="st">"unf_random"</span>,</span>
+<span>  ribosome_penalty <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  depletion_type <span class="op">=</span> <span class="st">"abun_random"</span>,</span>
 <span>  generate_plot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey"</span>, <span class="st">"#7023FD"</span>, <span class="st">"#E60006"</span><span class="op">)</span>,</span>
 <span>  plot_ribosomal_penalty <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  display_plot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">7</span>,</span>
-<span>  organism <span class="op">=</span> <span class="st">"Hsap"</span>,</span>
-<span>  nuclear_penalty <span class="op">=</span> <span class="fl">0.25</span>,</span>
-<span>  nuclear_damage_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">0.95</span><span class="op">)</span></span>
+<span>  organism <span class="op">=</span> <span class="st">"Hsap"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -132,17 +130,8 @@ Here, values closer to 0 represent a greater penalty.</p><ul><li><p>Default is 1
 
 
 <dt id="arg-depletion-type">depletion_type<a class="anchor" aria-label="anchor" href="#arg-depletion-type"></a></dt>
-<dd><p>String specifying how transcripts are sampled for
-removal. Sampling is always without replacement, and the nuclear
-multiplier set by <code>nuclear_penalty</code> applies in every option. There are
-four options:</p><ul><li><p>"abun_random": probability of loss weighted by gene abundance, with the
-ribosomal penalty applied.</p></li>
-<li><p>"abun_random_noribo": weighted by gene abundance, no ribosomal penalty.</p></li>
-<li><p>"unf_random": every transcript equally likely to be lost, no ribosomal
-penalty.</p></li>
-<li><p>"unf_random_ribo": every transcript equally likely to be lost, with the
-ribosomal penalty applied.</p></li>
-<li><p>Default is "abun_random".</p></li>
+<dd><p>Specify whether the transcript sampling is
+weighted by gene abundance.</p><ul><li><p>Default is "abun_random".</p></li>
 </ul></dd>
 
 
@@ -197,27 +186,6 @@ nuclear = c("NEAT1","XIST", "MALAT1"))</p></li>
 <li><p>Default is "Hsap"</p></li>
 </ul></dd>
 
-
-<dt id="arg-nuclear-penalty">nuclear_penalty<a class="anchor" aria-label="anchor" href="#arg-nuclear-penalty"></a></dt>
-<dd><p>Numeric between 0 and 1 specifying the factor by which
-the probability of losing a nuclear transcript is multiplied when nuclear
-genes first enter the sampling set. Nuclear genes are excluded from
-sampling entirely in cells whose target damage is below the lower bound of
-<code>nuclear_damage_range</code>. At the lower bound they enter with this reduced
-probability, which then increases linearly until it matches that of
-cytoplasmic transcripts at the upper bound of <code>nuclear_damage_range</code>. This
-is evaluated per cell, using each cell's own target damage level, and
-applies to all depletion types. Values closer to 0 represent a greater
-penalty. Nuclear genes are defined by the <code>nuclear</code> element of <code>organism</code>.</p><ul><li><p>Default is 0.25.</p></li>
-</ul></dd>
-
-
-<dt id="arg-nuclear-damage-range">nuclear_damage_range<a class="anchor" aria-label="anchor" href="#arg-nuclear-damage-range"></a></dt>
-<dd><p>Numeric vector of length two giving the
-target damage level at which nuclear genes enter the sampling set and the
-level at which they become as vulnerable as cytoplasmic RNA.</p><ul><li><p>Default is c(0.7, 0.95).</p></li>
-</ul></dd>
-
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -242,12 +210,7 @@ proportion of RNA loss. The total number of transcripts to be removed is
 determined, and perturbation is applied through weighted sampling without
 replacement from cytoplasmic gene counts. Here, the probability of
 transcript loss is determined by gene abundance, with highly expressed genes
-more likely to lose transcripts (or is uniform, depending on
-<code>depletion_type</code>). Nuclear-retained transcripts are protected in cells with
-low-to-moderate damage, enter the sampling set at a reduced probability
-(<code>nuclear_penalty</code>) once a cell's target damage reaches the lower bound of
-<code>nuclear_damage_range</code>, and become as vulnerable as cytoplasmic RNA at the
-upper bound. Once the target RNA loss is reached, the
+more likely to lose transcripts. Once the target RNA loss is reached, the
 cell's expression profile is updated, and the process repeats for all
 selected cells.</p>
     </div>

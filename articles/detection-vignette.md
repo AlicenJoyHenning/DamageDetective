@@ -109,7 +109,7 @@ penalty <- select_penalty(
 #> Testing penalty of 0.2...
 #> Maximum penalty trials reached (3). Stopping.
 penalty
-#> [1] 0.1
+#> [1] 0.15
 ```
 
 #### `filter_threshold`
@@ -144,10 +144,9 @@ detection_results <- detect_damage(
 #> Clustering cells...
 #> Checking clusters...
 #> Simulating damage...
-#> 06:11:49 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
-#> 06:11:49 Finished building index
+#> 06:59:28 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads
+#> 06:59:28 Finished building index
 #> Computing pANN...
-#>  ... 0.95 suggested threshold.
 #> Completed.
 
 # View the resulting count matrix
@@ -206,10 +205,10 @@ detection_results$plot
     #>  [52] sctransform_0.4.3   httr_1.4.9          reshape2_1.4.5     
     #>  [55] pbapply_1.7-5       cachem_1.1.0        proxy_0.4-29       
     #>  [58] stringr_1.6.0       parallel_4.6.2      matrixStats_1.5.0  
-    #>  [61] vctrs_0.7.3         carData_3.0-6       jsonlite_2.0.0     
+    #>  [61] vctrs_0.7.4         carData_3.0-6       jsonlite_2.0.0     
     #>  [64] car_3.1-5           patchwork_1.3.2     rstatix_1.1.0      
     #>  [67] ggrepel_0.9.8       Formula_1.2-6       irlba_2.4.1        
-    #>  [70] scattermore_1.2     listenv_1.1.0       systemfonts_1.3.5  
+    #>  [70] scattermore_1.2     listenv_1.1.0       systemfonts_1.3.6  
     #>  [73] tidyr_1.3.2         jquerylib_0.1.4     pls_2.9-0          
     #>  [76] glue_1.8.1          parallelly_1.50.0   spam_2.11-4        
     #>  [79] pkgdown_2.2.1       codetools_0.2-20    cowplot_1.2.0      

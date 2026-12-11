@@ -56,7 +56,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Damage cell quality control</h1>
             
-            <h4 data-toc-skip class="date">Compiled: 2026-12-10</h4>
+            <h4 data-toc-skip class="date">Compiled: 2026-12-11</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/alicenjoyhenning/DamageDetective/blob/main/vignettes/detailed-detection-vignette.Rmd" class="external-link"><code>vignettes/detailed-detection-vignette.Rmd</code></a></small>
       <div class="d-none name"><code>detailed-detection-vignette.Rmd</code></div>
@@ -544,7 +544,7 @@ fashion using the <code>select_penalty</code> function,</p>
 <span><span class="co">#&gt; Testing penalty of 0.25...</span></span>
 <span><span class="co">#&gt; Stopping early: dTNN is no longer improving.</span></span>
 <span><span class="va">penalty</span></span>
-<span><span class="co">#&gt; [1] 0.1</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.15</span></span></code></pre></div>
 <p>As seen above, the <code>select_penalty</code> function generates
 artificial cells using different <code>ribosome_penalty</code> estimates
 and evaluates the similarity of the resulting artificial cells to true
@@ -670,11 +670,10 @@ directly.</p>
 <span><span class="co">#&gt; Clustering cells...</span></span>
 <span><span class="co">#&gt; Checking clusters...</span></span>
 <span><span class="co">#&gt; Simulating damage...</span></span>
-<span><span class="co">#&gt; 06:11:36 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads</span></span>
-<span><span class="co">#&gt; 06:11:36 Finished building index</span></span>
-<span><span class="co">#&gt; Computing pANN...</span></span>
-<span><span class="co">#&gt;  ... 0.95 suggested threshold.</span></span></code></pre></div>
-<p><img src="detailed-detection-vignette_files/figure-html/run_detection-1.png" class="r-plt" alt="Scatter plot showing the outcome damage detection where cells of the input data are coloured according to the estimated level of damage with grey being no damage,  purple being light damage, and red being heavy damage." width="576"><img src="detailed-detection-vignette_files/figure-html/run_detection-2.png" class="r-plt" alt="Scatter plot showing the outcome damage detection where cells of the input data are coloured according to the estimated level of damage with grey being no damage,  purple being light damage, and red being heavy damage." width="576"><img src="detailed-detection-vignette_files/figure-html/run_detection-3.png" class="r-plt" alt="Scatter plot showing the outcome damage detection where cells of the input data are coloured according to the estimated level of damage with grey being no damage,  purple being light damage, and red being heavy damage." width="576"><img src="detailed-detection-vignette_files/figure-html/run_detection-4.png" class="r-plt" alt="Scatter plot showing the outcome damage detection where cells of the input data are coloured according to the estimated level of damage with grey being no damage,  purple being light damage, and red being heavy damage." width="576"></p>
+<span><span class="co">#&gt; 06:59:18 Building HNSW index with metric 'euclidean' ef = 200 M = 16 using 0 threads</span></span>
+<span><span class="co">#&gt; 06:59:18 Finished building index</span></span>
+<span><span class="co">#&gt; Computing pANN...</span></span></code></pre></div>
+<p><img src="detailed-detection-vignette_files/figure-html/run_detection-1.png" class="r-plt" alt="Scatter plot showing the outcome damage detection where cells of the input data are coloured according to the estimated level of damage with grey being no damage,  purple being light damage, and red being heavy damage." width="576"><img src="detailed-detection-vignette_files/figure-html/run_detection-2.png" class="r-plt" alt="Scatter plot showing the outcome damage detection where cells of the input data are coloured according to the estimated level of damage with grey being no damage,  purple being light damage, and red being heavy damage." width="576"><img src="detailed-detection-vignette_files/figure-html/run_detection-3.png" class="r-plt" alt="Scatter plot showing the outcome damage detection where cells of the input data are coloured according to the estimated level of damage with grey being no damage,  purple being light damage, and red being heavy damage." width="576"></p>
 <pre><code><span><span class="co">#&gt; Completed.</span></span>
 <span></span>
 <span><span class="co"># View output</span></span>
@@ -760,11 +759,11 @@ required for a single cell analysis.</p>
 <span><span class="co">#&gt; [46] ica_1.0-3           future.apply_1.21.0 RSpectra_0.16-2    </span></span>
 <span><span class="co">#&gt; [49] sctransform_0.4.3   httr_1.4.9          reshape2_1.4.5     </span></span>
 <span><span class="co">#&gt; [52] pbapply_1.7-5       cachem_1.1.0        proxy_0.4-29       </span></span>
-<span><span class="co">#&gt; [55] parallel_4.6.2      matrixStats_1.5.0   vctrs_0.7.3        </span></span>
+<span><span class="co">#&gt; [55] parallel_4.6.2      matrixStats_1.5.0   vctrs_0.7.4        </span></span>
 <span><span class="co">#&gt; [58] Matrix_1.7-6        carData_3.0-6       jsonlite_2.0.0     </span></span>
 <span><span class="co">#&gt; [61] car_3.1-5           rstatix_1.1.0       ggrepel_0.9.8      </span></span>
 <span><span class="co">#&gt; [64] Formula_1.2-6       irlba_2.4.1         scattermore_1.2    </span></span>
-<span><span class="co">#&gt; [67] listenv_1.1.0       systemfonts_1.3.5   tidyr_1.3.2        </span></span>
+<span><span class="co">#&gt; [67] listenv_1.1.0       systemfonts_1.3.6   tidyr_1.3.2        </span></span>
 <span><span class="co">#&gt; [70] jquerylib_0.1.4     pls_2.9-0           glue_1.8.1         </span></span>
 <span><span class="co">#&gt; [73] parallelly_1.50.0   spam_2.11-4         pkgdown_2.2.1      </span></span>
 <span><span class="co">#&gt; [76] codetools_0.2-20    cowplot_1.2.0       uwot_0.2.5         </span></span>
