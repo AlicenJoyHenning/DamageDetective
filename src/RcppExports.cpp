@@ -12,8 +12,8 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
 // perturb_cells_cpp
-IntegerMatrix perturb_cells_cpp(IntegerMatrix count_matrix, IntegerVector damaged_cell_selections, NumericVector damage_levels, IntegerVector non_mito_idx, IntegerVector ribo_idx, IntegerVector nuclear_idx, double ribosome_penalty, double nuclear_penalty, double nuclear_start, double nuclear_full, int seed, std::string depletion_type);
-RcppExport SEXP _DamageDetective_perturb_cells_cpp(SEXP count_matrixSEXP, SEXP damaged_cell_selectionsSEXP, SEXP damage_levelsSEXP, SEXP non_mito_idxSEXP, SEXP ribo_idxSEXP, SEXP nuclear_idxSEXP, SEXP ribosome_penaltySEXP, SEXP nuclear_penaltySEXP, SEXP nuclear_startSEXP, SEXP nuclear_fullSEXP, SEXP seedSEXP, SEXP depletion_typeSEXP) {
+IntegerMatrix perturb_cells_cpp(IntegerMatrix count_matrix, IntegerVector damaged_cell_selections, NumericVector damage_levels, IntegerVector non_mito_idx, IntegerVector ribo_idx, double ribosome_penalty, int seed, std::string depletion_type);
+RcppExport SEXP _DamageDetective_perturb_cells_cpp(SEXP count_matrixSEXP, SEXP damaged_cell_selectionsSEXP, SEXP damage_levelsSEXP, SEXP non_mito_idxSEXP, SEXP ribo_idxSEXP, SEXP ribosome_penaltySEXP, SEXP seedSEXP, SEXP depletion_typeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -22,20 +22,16 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< NumericVector >::type damage_levels(damage_levelsSEXP);
     Rcpp::traits::input_parameter< IntegerVector >::type non_mito_idx(non_mito_idxSEXP);
     Rcpp::traits::input_parameter< IntegerVector >::type ribo_idx(ribo_idxSEXP);
-    Rcpp::traits::input_parameter< IntegerVector >::type nuclear_idx(nuclear_idxSEXP);
     Rcpp::traits::input_parameter< double >::type ribosome_penalty(ribosome_penaltySEXP);
-    Rcpp::traits::input_parameter< double >::type nuclear_penalty(nuclear_penaltySEXP);
-    Rcpp::traits::input_parameter< double >::type nuclear_start(nuclear_startSEXP);
-    Rcpp::traits::input_parameter< double >::type nuclear_full(nuclear_fullSEXP);
     Rcpp::traits::input_parameter< int >::type seed(seedSEXP);
     Rcpp::traits::input_parameter< std::string >::type depletion_type(depletion_typeSEXP);
-    rcpp_result_gen = Rcpp::wrap(perturb_cells_cpp(count_matrix, damaged_cell_selections, damage_levels, non_mito_idx, ribo_idx, nuclear_idx, ribosome_penalty, nuclear_penalty, nuclear_start, nuclear_full, seed, depletion_type));
+    rcpp_result_gen = Rcpp::wrap(perturb_cells_cpp(count_matrix, damaged_cell_selections, damage_levels, non_mito_idx, ribo_idx, ribosome_penalty, seed, depletion_type));
     return rcpp_result_gen;
 END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_DamageDetective_perturb_cells_cpp", (DL_FUNC) &_DamageDetective_perturb_cells_cpp, 12},
+    {"_DamageDetective_perturb_cells_cpp", (DL_FUNC) &_DamageDetective_perturb_cells_cpp, 8},
     {NULL, NULL, 0}
 };
 

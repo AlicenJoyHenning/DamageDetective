@@ -12,6 +12,7 @@ detect_damage(
   target_damage = c(0.7, 1),
   damage_distribution = "left_skewed",
   distribution_steepness = "steep",
+  pca_columns = c("features", "mt.prop", "rb.prop"),
   beta_shape_parameters = NULL,
   damage_proportion = 0.2,
   seed = 7,
@@ -21,12 +22,9 @@ detect_damage(
   generate_plot = TRUE,
   display_plot = TRUE,
   palette = c("grey", "#7023FD", "#E60006"),
-  filter_threshold = NA,
+  filter_threshold = 0.3,
   filter_counts = FALSE,
-  verbose = TRUE,
-  depletion_type = "unf_random",
-  nuclear_penalty = 0.25,
-  nuclear_damage_range = c(0.7, 0.95)
+  verbose = TRUE
 )
 }
 \arguments{
@@ -98,6 +96,23 @@ apparent skewness.There are three valid options:
 \item "steep"
 \item Default is "steep"
 }}
+
+\item{pca_columns}{String vector containing the names of the metrics used
+for principal component analysis.
+
+There are 8 options:
+\itemize{
+\item features
+\item log.features
+\item counts
+\item log.counts
+\item mt.prop
+\item rb.prop
+\item malat1.prop
+\item malat1
+}
+
+Default is c("log.features", "log.counts", "mt.prop", "rb.prop").}
 
 \item{beta_shape_parameters}{Numeric vector that allows for the shape
 parameters of the beta distribution to defined explicitly. This offers
@@ -184,42 +199,6 @@ should be displayed in the console.
 \itemize{
 \item Default is TRUE.
 }}
-
-\item{depletion_type}{String specifying how transcripts are sampled for
-removal. Sampling is always without replacement, and the nuclear
-multiplier set by \code{nuclear_penalty} applies in every option. There are
-four options:
-\itemize{
-\item "abun_random": probability of loss weighted by gene abundance, with the
-ribosomal penalty applied.
-\item "abun_random_noribo": weighted by gene abundance, no ribosomal penalty.
-\item "unf_random": every transcript equally likely to be lost, no ribosomal
-penalty.
-\item "unf_random_ribo": every transcript equally likely to be lost, with the
-ribosomal penalty applied.
-\item Default is "abun_random".
-}}
-
-\item{nuclear_penalty}{Numeric between 0 and 1 specifying the factor by which
-the probability of losing a nuclear transcript is multiplied when nuclear
-genes first enter the sampling set. Nuclear genes are excluded from
-sampling entirely in cells whose target damage is below the lower bound of
-\code{nuclear_damage_range}. At the lower bound they enter with this reduced
-probability, which then increases linearly until it matches that of
-cytoplasmic transcripts at the upper bound of \code{nuclear_damage_range}. This
-is evaluated per cell, using each cell's own target damage level, and
-applies to all depletion types. Values closer to 0 represent a greater
-penalty. Nuclear genes are defined by the \code{nuclear} element of \code{organism}.
-\itemize{
-\item Default is 0.25.
-}}
-
-\item{nuclear_damage_range}{Numeric vector of length two giving the
-target damage level at which nuclear genes enter the sampling set and the
-level at which they become as vulnerable as cytoplasmic RNA.
-\itemize{
-\item Default is c(0.7, 0.95).
-}}
 }
 \value{
 Filtered matrix or data frame containing damage labels ('cell',
@@ -246,12 +225,8 @@ merged and pre-processed to compute the following quality control metrics:
 \item Log-normalized MALAT1 gene expression
 }
 
-These metrics are used to summarise cells and to label the simulated
-populations. Principal component analysis (PCA) is performed on the counts
-themselves: the log-normalized expression of mitochondrial, ribosomal and
-nuclear genes plus the 20 most highly expressed remaining genes (selected
-from the real cells) is scaled and reduced to 20 principal components,
-and nearest neighbours are searched in the PC embeddings.
+Principal component analysis (PCA) is performed on these metrics,
+and a Euclidean distance matrix is constructed from the PC embeddings.
 For each true cell, the proportion of nearest neighbours that are
 artificial cells (pANN) is calculated across all damage levels and the
 damage level with the highest pANN is assigned to the true cell.
